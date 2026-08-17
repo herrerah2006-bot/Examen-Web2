@@ -1,0 +1,29 @@
+<div class="contacto-container">
+  <h2>Contacto y Soporte</h2>
+  <p>¿Tienes alguna duda o necesitas agendar un taller? Escríbenos.</p>
+
+  <form [formGroup]="contactoForm" (ngSubmit)="onSubmit()" class="contacto-form">
+    <div class="form-group">
+      <label>Nombre:</label>
+      <input type="text" formControlName="nombre">
+    </div>
+
+    <div class="form-group">
+      <label>Correo Electrónico:</label>
+      <input type="email" formControlName="email">
+    </div>
+
+    <div class="form-group">
+      <label>Mensaje:</label>
+      <textarea formControlName="mensaje" rows="4"></textarea>
+    </div>
+
+    <button type="submit" [disabled]="contactoForm.invalid" class="btn-submit">
+      Enviar Mensaje
+    </button>
+  </form>
+
+  <div *ngIf="enviado" class="success-message">
+    ¡Mensaje enviado con éxito! Nos pondremos en contacto contigo pronto.
+  </div>
+</div>
